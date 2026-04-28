@@ -1,0 +1,507 @@
+:root {
+    /* Day Theme Colors */
+    --bg-color: #fff9e6;
+    --ui-bg: #ffffff;
+    --text-color: #5c4a3d;
+    --accent-color: #ffb74d;
+    --btn-color: #ffcc80;
+    --btn-hover: #ffb74d;
+    --btn-active: #ffa726;
+    --danger-color: #ef9a9a;
+    --danger-hover: #e57373;
+    --pan-color: #37474f;
+    --pan-inner: #263238;
+    --egg-white: #ffffff;
+    --egg-yolk: #ffca28;
+    --shadow-color: rgba(92, 74, 61, 0.2);
+    --stove-color: #cfd8dc;
+}
+
+body.theme-night {
+    --bg-color: #2c2836;
+    --ui-bg: #3a3347;
+    --text-color: #f7e8db;
+    --accent-color: #ff9800;
+    --btn-color: #5c4a3d;
+    --btn-hover: #795548;
+    --btn-active: #8d6e63;
+    --pan-color: #1a1a24;
+    --pan-inner: #111118;
+    --shadow-color: rgba(0, 0, 0, 0.5);
+    --stove-color: #263238;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Press Start 2P', cursive;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    transition: background-color 0.5s ease;
+    overflow: hidden;
+}
+
+/* Pixel Art UI approximations */
+.app-container {
+    width: 100%;
+    max-width: 400px;
+    height: 100vh;
+    max-height: 700px;
+    position: relative;
+    background-color: var(--bg-color);
+    display: flex;
+    flex-direction: column;
+}
+
+/* The Stove / Pan Scene */
+.background-scene {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.stove-top {
+    position: absolute;
+    width: 100%;
+    height: 40%;
+    bottom: 0;
+    background-color: var(--stove-color);
+    border-top: 8px solid var(--text-color);
+}
+
+.pan {
+    position: relative;
+    width: 250px;
+    height: 250px;
+    background-color: var(--pan-color);
+    border-radius: 50%;
+    border: 8px solid var(--text-color);
+    box-shadow: inset -10px -10px 0 var(--shadow-color), 0 10px 0 var(--text-color);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transform: translateY(20px);
+}
+
+.pan-base {
+    width: 210px;
+    height: 210px;
+    background-color: var(--pan-inner);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.pan-handle {
+    position: absolute;
+    width: 120px;
+    height: 30px;
+    background-color: var(--pan-color);
+    right: -100px;
+    bottom: 50px;
+    border-radius: 15px;
+    transform: rotate(25deg);
+    border: 8px solid var(--text-color);
+    border-left: none;
+    z-index: -1;
+}
+
+/* Egg Character */
+.egg-container {
+    position: relative;
+    width: 120px;
+    height: 150px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.egg {
+    width: 100px;
+    height: 130px;
+    background-color: var(--egg-white);
+    border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+    position: relative;
+    box-shadow: inset -10px -10px 0 rgba(0, 0, 0, 0.1), 0 0 0 6px var(--text-color);
+    transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.egg.idle {
+    animation: bounce 2s infinite ease-in-out;
+}
+
+.egg.cooking {
+    animation: wobble 0.5s infinite linear;
+}
+
+.egg.cracked {
+    height: 110px;
+    width: 110px;
+    border-radius: 50% 50% 50% 50% / 50% 50% 50% 50%;
+    transform: translateY(10px);
+}
+
+.egg.cracked .egg-crack {
+    position: absolute;
+    top: 20px;
+    left: 45%;
+    width: 15px;
+    height: 25px;
+    border-left: 4px solid var(--text-color);
+    border-bottom: 4px solid var(--text-color);
+    transform: rotate(30deg);
+}
+
+.egg.poached {
+    width: 130px;
+    height: 90px;
+    border-radius: 50%;
+    transform: translateY(20px);
+}
+
+.egg.cooked {
+    width: 140px;
+    height: 80px;
+    border-radius: 50%;
+    transform: translateY(25px);
+}
+
+/* Yolk styling */
+.egg-yolk {
+    position: absolute;
+    width: 40px;
+    height: 40px;
+    background-color: var(--egg-yolk);
+    border-radius: 50%;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    opacity: 0;
+    transition: opacity 0.5s;
+    box-shadow: inset -5px -5px 0 rgba(0, 0, 0, 0.1);
+}
+
+.egg.cracked .egg-yolk {
+    opacity: 0.5;
+    width: 35px;
+    height: 35px;
+    margin-top: -10px;
+}
+
+.egg.poached .egg-yolk {
+    opacity: 0.9;
+    width: 45px;
+    height: 45px;
+    margin-top: -5px;
+}
+
+.egg.cooked .egg-yolk {
+    opacity: 1;
+    width: 50px;
+    height: 50px;
+    margin-top: -5px;
+    box-shadow: inset -5px -5px 0 rgba(0, 0, 0, 0.1), 0 0 0 4px var(--text-color);
+}
+
+/* Faces */
+.egg-face {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    z-index: 2;
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+.egg-face::before,
+.egg-face::after {
+    content: '';
+    position: absolute;
+    background-color: var(--text-color);
+}
+
+.egg.cooked .egg-face {
+    opacity: 1;
+}
+
+.egg.cooked .egg-face::before {
+    /* left eye */
+    width: 8px;
+    height: 16px;
+    border-radius: 4px;
+    top: 25px;
+    left: 35px;
+}
+
+.egg.cooked .egg-face::after {
+    /* right eye */
+    width: 8px;
+    height: 16px;
+    border-radius: 4px;
+    top: 25px;
+    right: 35px;
+}
+
+/* Animations */
+@keyframes bounce {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-10px) scale(0.98, 1.02);
+    }
+}
+
+@keyframes wobble {
+    0% {
+        transform: rotate(0deg) translateX(0);
+    }
+
+    25% {
+        transform: rotate(5deg) translateX(3px);
+    }
+
+    50% {
+        transform: rotate(0deg) translateX(0);
+    }
+
+    75% {
+        transform: rotate(-5deg) translateX(-3px);
+    }
+
+    100% {
+        transform: rotate(0deg) translateX(0);
+    }
+}
+
+@keyframes floatTop {
+    0% {
+        transform: translateY(0) scale(1);
+        opacity: 0.8;
+    }
+
+    100% {
+        transform: translateY(-80px) scale(1.5);
+        opacity: 0;
+    }
+}
+
+.steam-particle {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    background-color: rgba(255, 255, 255, 0.7);
+    top: 0;
+    border-radius: 50%;
+    animation: floatTop 1.5s infinite ease-in;
+    pointer-events: none;
+    z-index: 10;
+}
+
+/* UI Overlay Layer */
+.ui-layer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 20px;
+    pointer-events: none;
+}
+
+.ui-layer>* {
+    pointer-events: auto;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: var(--ui-bg);
+    padding: 15px;
+    border: 4px solid var(--text-color);
+    box-shadow: 4px 4px 0 var(--shadow-color);
+    border-radius: 8px;
+}
+
+.mood-label {
+    font-size: 10px;
+}
+
+#mood-emoji {
+    font-size: 16px;
+    margin-left: 5px;
+}
+
+main {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    margin-top: auto;
+    margin-bottom: auto;
+}
+
+.timer-display {
+    background-color: var(--ui-bg);
+    padding: 20px;
+    border: 4px solid var(--text-color);
+    box-shadow: 4px 4px 0 var(--shadow-color);
+    border-radius: 12px;
+    text-align: center;
+    width: 100%;
+}
+
+h1#time-left {
+    font-size: 40px;
+    margin-bottom: 20px;
+    color: var(--text-color);
+    text-shadow: 3px 3px 0px var(--accent-color);
+    letter-spacing: 2px;
+}
+
+.progress-bar-container {
+    width: 100%;
+    height: 24px;
+    background-color: var(--shadow-color);
+    border: 4px solid var(--text-color);
+    border-radius: 12px;
+    overflow: hidden;
+    position: relative;
+}
+
+.progress-bar-fill {
+    height: 100%;
+    width: 0%;
+    background-color: var(--accent-color);
+    transition: width 1s linear;
+}
+
+/* Controls */
+.controls {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    width: 100%;
+}
+
+.presets {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.main-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.btn {
+    font-family: 'Press Start 2P', cursive;
+    font-size: 10px;
+    padding: 12px 10px;
+    border: 4px solid var(--text-color);
+    border-radius: 8px;
+    cursor: pointer;
+    background-color: var(--btn-color);
+    color: var(--text-color);
+    box-shadow: 0 4px 0 var(--text-color);
+    transition: transform 0.1s, box-shadow 0.1s, background-color 0.2s;
+    flex: 1;
+    text-transform: uppercase;
+    text-align: center;
+}
+
+.btn:active {
+    transform: translateY(4px);
+    box-shadow: 0 0px 0 var(--text-color);
+}
+
+.btn:hover {
+    background-color: var(--btn-hover);
+}
+
+.btn-icon {
+    font-size: 14px;
+    padding: 8px;
+    flex: none;
+}
+
+.primary-btn {
+    background-color: var(--accent-color);
+    font-size: 14px;
+    padding: 15px;
+    box-shadow: 0 4px 0 var(--text-color);
+}
+
+.primary-btn:hover {
+    background-color: var(--btn-active);
+}
+
+.danger-btn {
+    background-color: var(--danger-color);
+}
+
+.danger-btn:hover {
+    background-color: var(--danger-hover);
+}
+
+footer {
+    text-align: center;
+    background-color: var(--ui-bg);
+    padding: 15px;
+    border: 4px solid var(--text-color);
+    box-shadow: 4px 4px 0 var(--shadow-color);
+    border-radius: 8px;
+}
+
+.pixel-text {
+    font-size: 10px;
+    line-height: 1.5;
+}
+
+/* Animations for pop/confetti */
+.confetti {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    background-color: var(--accent-color);
+    animation: explode 1s forwards ease-out;
+    border: 2px solid var(--text-color);
+}
+
+@keyframes explode {
+    0% {
+        transform: scale(1) translate(0, 0);
+        opacity: 1;
+    }
+
+    100% {
+        transform: scale(0) translate(var(--tx), var(--ty));
+        opacity: 0;
+    }
+}

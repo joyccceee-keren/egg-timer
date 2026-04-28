@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cute Pixel Egg Timer</title>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="theme-day">
+    <div class="app-container">
+        <!-- Background Scene (Pan/Stove) -->
+        <div class="background-scene">
+            <div class="stove-top"></div>
+            <div class="pan">
+                <div class="pan-handle"></div>
+                <div class="pan-base">
+                    <!-- Egg Character and Progress -->
+                    <div class="egg-container">
+                        <div id="egg-character" class="egg idle">
+                            <div class="egg-face"></div>
+                            <div class="egg-crack"></div>
+                            <div class="egg-yolk"></div>
+                        </div>
+                        <div class="steam-container" id="steam-container"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- UI Overlay -->
+        <div class="ui-layer">
+            <header>
+                <div class="chef-mood">
+                    <span class="mood-label">Chef Egg:</span>
+                    <span id="mood-emoji">😐</span>
+                </div>
+                <button id="theme-toggle" class="btn btn-icon" title="Toggle Day/Night">🌙</button>
+            </header>
+
+            <main>
+                <div class="timer-display">
+                    <h1 id="time-left">00:00</h1>
+                    <div class="progress-bar-container">
+                        <div class="progress-bar-fill" id="progress-fill"></div>
+                    </div>
+                </div>
+
+                <div class="controls">
+                    <div class="presets">
+                        <button class="btn preset-btn" data-time="5">5 Min</button>
+                        <button class="btn preset-btn" data-time="10">10 Min</button>
+                        <button class="btn preset-btn" data-time="15">15 Min</button>
+                    </div>
+                    <div class="main-actions">
+                        <button id="start-pause-btn" class="btn primary-btn">Start</button>
+                        <button id="reset-btn" class="btn danger-btn">Reset</button>
+                    </div>
+                </div>
+            </main>
+
+            <footer>
+                <div id="status-message" class="pixel-text">Ready to cook!</div>
+            </footer>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>
